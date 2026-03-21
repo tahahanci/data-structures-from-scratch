@@ -16,6 +16,12 @@ A Java implementation of well-known data structures built from the ground up, wi
 |-----------|-------|---------|
 | Dynamic Array | `DynamicArray` | `com.hanci.data.array` |
 
+### Stack
+
+| Structure | Class | Package |
+|-----------|-------|---------|
+| Min Stack | `MinStack` | `com.hanci.data.stack` |
+
 #### DynamicArray
 
 A resizable array backed by a fixed-size primitive `int[]`. Automatically grows (2x) when full and shrinks (0.5x) when usage drops to 25% of capacity.
@@ -41,10 +47,26 @@ A resizable array backed by a fixed-size primitive `int[]`. Automatically grows 
 
 ---
 
+#### MinStack
+
+A stack that supports retrieving the minimum element in constant time, using an auxiliary stack to track minimums.
+
+**Operations:**
+
+| Method | Description | Time Complexity |
+|--------|-------------|-----------------|
+| `push(val)` | Push element onto the stack | O(1) |
+| `pop()` | Remove top element | O(1) |
+| `top()` | Return top element without removing | O(1) |
+| `getMin()` | Return the minimum element | O(1) |
+
+**Implementation detail:** A secondary `minimumElements` stack stores the current minimum at each state. On `push`, the value is added to the min stack only if it is less than or equal to the current minimum. On `pop`, if the removed value equals the current minimum, it is also popped from the min stack.
+
+---
+
 ## Planned Data Structures
 
 - [ ] Linked List (Singly, Doubly)
-- [ ] Stack
 - [ ] Queue
 - [ ] Hash Table
 - [ ] Binary Search Tree
@@ -68,6 +90,8 @@ src/
 └── main/
     └── java/
         └── com/hanci/data/
-            └── array/
-                └── DynamicArray.java
+            ├── array/
+            │   └── DynamicArray.java
+            └── stack/
+                └── MinStack.java
 ```
