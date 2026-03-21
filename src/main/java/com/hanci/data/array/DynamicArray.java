@@ -110,7 +110,7 @@ public class DynamicArray {
     }
 
     private void shrinkIfNeeded() {
-        if (size > 0 && size == capacity/ 4 && capacity > DEFAULT_CAPACITY) {
+        if (size > 0 && size == capacity / 4 && capacity > DEFAULT_CAPACITY) {
             resize(capacity / 2);
         }
     }
