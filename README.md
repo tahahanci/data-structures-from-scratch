@@ -22,6 +22,12 @@ A Java implementation of well-known data structures built from the ground up, wi
 |-----------|-------|---------|
 | Min Stack | `MinStack` | `com.hanci.data.stack` |
 
+### List
+
+| Structure | Class | Package |
+|-----------|-------|---------|
+| Singly Linked List | `SinglyLinkedList` | `com.hanci.data.list` |
+
 #### DynamicArray
 
 A resizable array backed by a fixed-size primitive `int[]`. Automatically grows (2x) when full and shrinks (0.5x) when usage drops to 25% of capacity.
@@ -64,9 +70,25 @@ A stack that supports retrieving the minimum element in constant time, using an 
 
 ---
 
+#### SinglyLinkedList
+
+A singly linked list where each node holds an `int` value and a reference to the next node.
+
+**Operations:**
+
+| Method | Description | Time Complexity |
+|--------|-------------|-----------------|
+| `addFirst(data)` | Insert element at the head | O(1) |
+| `addLast(data)` | Append element to the tail | O(n) |
+| `removeFirst()` | Remove the head element | O(1) |
+| `remove(val)` | Remove first occurrence of a value | O(n) |
+| `contains(value)` | Check if a value exists in the list | O(n) |
+
+---
+
 ## Planned Data Structures
 
-- [ ] Linked List (Singly, Doubly)
+- [ ] Doubly Linked List
 - [ ] Queue
 - [ ] Hash Table
 - [ ] Binary Search Tree
@@ -92,6 +114,9 @@ src/
         └── com/hanci/data/
             ├── array/
             │   └── DynamicArray.java
-            └── stack/
-                └── MinStack.java
+            ├── stack/
+            │   └── MinStack.java
+            └── list/
+                ├── Node.java
+                └── SinglyLinkedList.java
 ```
